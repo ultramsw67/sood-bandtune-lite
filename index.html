@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>수드 밴드 튜너로 옮겼어요</title>
+<meta http-equiv="refresh" content="0; url=https://ultramsw67.github.io/sood-band-tuner/">
+<link rel="canonical" href="https://ultramsw67.github.io/sood-band-tuner/">
+<style>body{font-family:system-ui,sans-serif;background:#07110f;color:#f4f7fb;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:16px}a{color:#2ed3b7}</style>
+</head>
+<body>
+<main>
+<p>수드 밴드튠 Lite 는 <strong>수드 밴드 튜너</strong>로 이름과 주소를 바꿨어요.</p>
+<p><a href="https://ultramsw67.github.io/sood-band-tuner/">새 주소로 가기</a></p>
+<p style="opacity:.6;font-size:.85rem">홈 화면에 추가해 두셨다면 새 주소로 한 번 더 추가해 주세요.</p>
+</main>
+<script>
+// 옛 앱의 서비스워커와 저장해 둔 파일을 지우고 새 주소로 보낸다
+(async () => {
+  try {
+    const regs = (await navigator.serviceWorker?.getRegistrations?.()) || []
+    await Promise.all(regs.filter(r => r.scope.includes('/sood-bandtune-lite/')).map(r => r.unregister()))
+    const keys = (await caches?.keys?.()) || []
+    await Promise.all(keys.filter(k => k.includes('/sood-bandtune-lite/')).map(k => caches.delete(k)))
+  } catch (e) {}
+  location.replace('https://ultramsw67.github.io/sood-band-tuner/')
+})()
+</script>
+</body>
+</html>
